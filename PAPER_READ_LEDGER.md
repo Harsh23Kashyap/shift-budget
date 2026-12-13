@@ -1,0 +1,7 @@
+# Reading coverage
+
+Flexible Budgets in Restless Bandits: A Primal-Dual Algorithm for Efficient Budget Allocation. Rodriguez-Diaz, Killian, Xu, Suggala, Taneja and Tambe. Google Research primary PDF6926.pdf,14physicalpages,868physicalLF, acquiredSHA256390eb712633827249590aab563cddcad9f16bdaef9ea4e67303d65e5fe2c65ef.
+
+All extracted text read to EOF in untruncated ranges1–220,221–440,441–660,661–868. Includes maintext, references, ethical statement and AppendicesA–E. Rendered physicalPDFpages3and10 inspected: flexible budget formulation and ethical-statement capacity extension. Supplementary implementation not acquired. Author publication page labels a code link that resolves to the same paper PDF; one focused GitHub repository search for flexible restless bandits returned no rows. These bounded search results do not establish that code does not exist. AAAI article access was denied by BotStopper, not bypassed. This primary preprint contains unresolved cross-reference placeholders; it is not silently substituted for the published9-pageAAAI article.
+
+The paper itself proposes per-round upper/lower capacity constraints in its ethical statement. Any small exact capacity-aware planner built here must acknowledge this as an operationalization of that suggestion, not claim new problem invention. Its original PDSG is a scalable relaxed method and the compressed baselines are heuristics. A tiny exact DP oracle would not reproduce PDSG or establish a scalable improvement.

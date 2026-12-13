@@ -1,0 +1,12 @@
+{
+  "cases": 24,
+  "calendar_rows": 72,
+  "primary_mean_reward_gain": 0.02771292711979165,
+  "conditional_case_bootstrap95": [
+    0.01489875673524304,
+    0.044337852296006876
+  ],
+  "case_wins": 18,
+  "case_losses": 0,
+  "case_ties": 6
+}
