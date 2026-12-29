@@ -1,8 +1,289 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An exact small-instance reference for flexible budgets with daily capacity limits. Inspect saved policies, compare a clipping control and export a receipt."><title>Shift Budget · planning within the calendar</title><link rel="stylesheet" href="style.css"><a class="skip" href="#desk">Skip to policy desk</a><header><a href="#">Shift Budget</a><nav aria-label="Project"><a href="#study">Study notes</a><a href="https://github.com/Harsh23Kashyap/shift-budget">Repository</a><button id="theme">Dark view</button><button id="font">Larger text</button></nav></header><main>
-<section class="opening"><div><p class="eyebrow">Flexible budgets / finite maintenance example</p><h1>The budget fits.<br>Does the shift?</h1><p class="lead">Four activations can move between days. The crew still has a daily limit. Inspect what changes when a planner accounts for both.</p><a class="primary" href="#desk">Open the policy desk ↓</a></div><aside><strong>+0.0277</strong><p>expected good-state steps over clipping an unrestricted plan, averaged across this authored suite.</p><small>Maximum possible reward: 12.<br>24 cases · 3 calendars each.<br>An exact tiny-instance reference.</small></aside></section>
-<section id="desk" tabindex="-1" aria-labelledby="desk-title"><div class="section-head"><h2 id="desk-title">A calendar, then a policy.</h2><p>Saved calculations. Three machines, four steps.</p></div><p id="loading" role="status">Loading checked policy tables…</p><div id="error" role="alert" hidden>Saved policy data could not load. <button id="retry">Try again</button></div><div id="app" hidden><div class="selection"><label>Authored case <select id="case"></select></label><fieldset><legend>Capacity calendar</legend><div id="calendars"></div></fieldset></div><div class="calendar" id="days" role="group" aria-label="Inspect a day"></div><div class="walk"><button id="play">Walk through four days</button><button id="next">Next day</button><span id="walk-status" role="status">State and remaining budget stay fixed during this walkthrough.</span></div>
-<div class="desk-grid"><section class="state-controls"><h3>Test a policy state</h3><p>These controls look up the saved policy table. They do not simulate an observed maintenance run.</p><div id="machines"></div><label for="budget">Activations still available <output id="budget-value">4</output></label><input id="budget" type="range" min="0" max="4" step="1" value="4"><p id="reachability"></p><button id="initial">Return to recorded start</button></section><section class="recommendation"><p id="state-label" class="eyebrow"></p><h3>What each saved policy does</h3><div id="actions"></div><p id="capacity-note"></p><div id="reward-chart" role="img" aria-label="Expected total reward from the recorded start"></div><p class="small">The bars show full four-step expected rewards from the recorded start. Changing a test state does not change those study outcomes.</p><button class="primary" id="export">Export this policy receipt</button><p id="export-status" role="status"></p></section></div>
-<details><summary>The transitions behind this case</summary><p>Each arm changes independently. An active action makes its next state good with probability 1. Passive transitions use these saved probabilities.</p><div class="table-wrap"><table><caption>Probability of a good next state</caption><thead><tr><th>Machine</th><th>Currently degraded</th><th>Currently good</th><th>Active</th></tr></thead><tbody id="transitions"></tbody></table></div></details><details><summary>Add a local review note</summary><form id="note-form"><label for="note">Saved only in this browser</label><textarea id="note" rows="4" maxlength="3000"></textarea><button>Save note</button><button type="button" id="cancel">Cancel changes</button><p id="note-status" role="status"></p></form></details></div></section>
-<section id="study"><h2>Capacity is part of the plan.</h2><p>Rodriguez-Diaz, Killian, Xu, Suggala, Taneja and Tambe introduced flexible-budget restless bandits. Their <a href="https://storage.googleapis.com/gweb-research2023-media/pubtools/6926.pdf">paper’s ethical statement</a> already suggests daily capacity limits. This project turns that suggestion into a small exact reference and an inspection tool.</p><details><summary>What the 24-case study found</summary><p>Capacity-aware planning exceeds the clipped-plan control by 0.027713 expected good-state steps on average. The conditional case-bootstrap interval is [0.014899, 0.044338]. Eighteen case averages are positive and six tie. No case is worse; exact optimization guarantees dominance over a feasible control in the same model.</p><p>The magnitude is small relative to the maximum reward of 12. These are synthetic, fully known three-arm processes. The interval describes resampling these authored cases, not uncertainty about clinical or workplace outcomes.</p><div class="table-wrap"><table><caption>All 72 case-calendar comparisons</caption><thead><tr><th>Case</th><th>Calendar</th><th>Capacity-aware</th><th>Clip after planning</th><th>Quota</th></tr></thead><tbody id="all-results"></tbody></table></div></details>
-<details><summary>Which comparisons are fair?</summary><p>The exact capacity-aware policy and both controls have the same observed states, known transitions, total activation budget and daily capacity limits. The repair control solves the unrestricted flexible problem at each actual state and remaining budget, then clips its chosen set to the day’s capacity by immediate gain. The quota control spreads four slots across available days before seeing states and chooses arms by immediate gain.</p><p>The unrestricted exact value is a reference from a larger feasible set, not an executable competitor on a closed day. We do not label these controls PDSG, Hawkins or the paper’s compressed heuristic. No author implementation was acquired.</p></details>
-<details><summary>The exact reference and reproduction</summary><p>The state is (step, three machine states, remaining activation budget). Top-down rational Bellman recursion solves the candidate; a separate bottom-up integer-scaled checker reconstructs it, the controls and their forward state distributions. All 34,560 saved policy actions respect their capacity and remaining-budget limits. First and fresh collections match byte for byte.</p><p>The protocol, parameters and both programs were frozen before outcomes. There are no model calls or patient records. Exact planning is practical here because the problem is tiny; this is not a scalable replacement for the paper’s primal-dual method.</p><p><a href="https://github.com/Harsh23Kashyap/shift-budget/blob/main/PROTOCOL.md">Prospective protocol</a> · <a href="https://github.com/Harsh23Kashyap/shift-budget/blob/main/FINDINGS.md">Results and limitations</a></p></details></section><footer>Harsh Kashyap · A small implementation extension of the authors’ capacity-limit suggestion.</footer></main><script type="module" src="app.mjs"></script></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="An exact small-instance reference for flexible budgets with daily capacity limits. Inspect saved policies, compare a clipping control and export a receipt."
+    />
+    <title>Shift Budget · planning within the calendar</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23573c46%27/%3E%3Cpath d=%27M8 9h16v15H8zM8 14h16M16 14v10%27 stroke=%27%23f2ece1%27 fill=%27none%27 stroke-width=%272%27/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to policy desk</a>
+    <header>
+      <a href="#">Shift Budget</a>
+      <nav aria-label="Project">
+        <a href="#study">Study notes</a
+        ><a href="https://github.com/Harsh23Kashyap/shift-budget">Repository</a
+        ><button id="theme">Dark view</button
+        ><button id="font">Larger text</button>
+      </nav>
+    </header>
+    <main>
+      <section class="opening">
+        <div>
+          <p class="eyebrow">Flexible budgets / finite maintenance example</p>
+          <h1>The budget fits.<br />Does the shift?</h1>
+          <p class="lead">
+            Four activations can move between days. The crew still has a daily
+            limit. Inspect what changes when a planner accounts for both.
+          </p>
+          <a class="primary" href="#desk">Open the policy desk ↓</a>
+        </div>
+        <div
+          class="finding"
+          role="group"
+          aria-label="Authored planning difference"
+        >
+          <strong>+0.0277</strong>
+          <p>
+            expected good-state steps over clipping an unrestricted plan,
+            averaged across this authored suite.
+          </p>
+          <small
+            >Maximum possible reward: 12.<br />24 cases · 3 calendars each.<br />An
+            exact tiny-instance reference.</small
+          >
+        </div>
+      </section>
+      <section id="desk" tabindex="-1" aria-labelledby="desk-title">
+        <div class="section-head">
+          <h2 id="desk-title">Inspect a saved policy</h2>
+          <p>Saved calculations. Three machines, four steps.</p>
+        </div>
+        <p id="loading" role="status">Loading checked policy tables…</p>
+        <div id="error" role="alert" hidden>
+          <span id="error-message">Saved policy data could not load.</span>
+          <button id="retry">Try again</button>
+        </div>
+        <div id="app" hidden>
+          <div class="selection">
+            <label
+              >Authored case
+              <select id="case"></select
+            ></label>
+            <fieldset>
+              <legend>Capacity calendar</legend>
+              <div id="calendars"></div>
+            </fieldset>
+          </div>
+          <div
+            class="calendar"
+            id="days"
+            role="group"
+            aria-label="Inspect a day"
+          ></div>
+          <div class="walk">
+            <button id="play">Walk through four days</button
+            ><button id="next">Next day</button
+            ><span id="walk-status" role="status"
+              >State and remaining budget stay fixed during this
+              walkthrough.</span
+            >
+          </div>
+          <div class="desk-grid">
+            <section class="state-controls">
+              <h3>Test a policy state</h3>
+              <p>
+                These controls look up the saved policy table. They do not
+                simulate an observed maintenance run.
+              </p>
+              <div id="machines"></div>
+              <label for="budget"
+                >Activations still available
+                <output id="budget-value">4</output></label
+              ><input
+                id="budget"
+                type="range"
+                min="0"
+                max="4"
+                step="1"
+                value="4"
+              />
+              <p id="reachability"></p>
+              <button id="initial">Return to recorded start</button>
+            </section>
+            <section class="recommendation">
+              <p id="state-label" class="eyebrow"></p>
+              <h3>What each saved policy does</h3>
+              <div id="actions"></div>
+              <p id="capacity-note"></p>
+              <div
+                id="reward-chart"
+                role="img"
+                aria-label="Expected total reward from the recorded start"
+              ></div>
+              <p class="small">
+                The bars show full four-step expected rewards from the recorded
+                start. Changing a test state does not change those study
+                outcomes.
+              </p>
+              <button class="primary" id="export">
+                Export this policy receipt
+              </button>
+              <p id="export-status" role="status"></p>
+            </section>
+          </div>
+          <details>
+            <summary>The transitions behind this case</summary>
+            <p>
+              Each arm changes independently. An active action makes its next
+              state good with probability 1. Passive transitions use these saved
+              probabilities.
+            </p>
+            <div
+              class="table-wrap"
+              role="region"
+              tabindex="0"
+              aria-label="Machine transition probabilities"
+            >
+              <table>
+                <caption>
+                  Probability of a good next state
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Machine</th>
+                    <th>Currently degraded</th>
+                    <th>Currently good</th>
+                    <th>Active</th>
+                  </tr>
+                </thead>
+                <tbody id="transitions"></tbody>
+              </table>
+            </div>
+          </details>
+          <details>
+            <summary>Keep a project review note</summary>
+            <form id="note-form">
+              <label for="note"
+                >Your project note, separate from the study</label
+              ><textarea
+                id="note"
+                rows="4"
+                maxlength="3000"
+                aria-describedby="note-help"
+              ></textarea>
+              <p id="note-help">
+                The same project note accompanies each policy receipt. If
+                browser storage is blocked, export it before closing or
+                reloading this tab.
+              </p>
+              <button>Save note</button
+              ><button type="button" id="cancel">Cancel changes</button>
+              <p id="note-status" role="status"></p>
+            </form>
+          </details>
+        </div>
+      </section>
+      <section id="study">
+        <h2>Capacity is part of the plan.</h2>
+        <p>
+          Rodriguez-Diaz, Killian, Xu, Suggala, Taneja and Tambe introduced
+          flexible-budget restless bandits. Their
+          <a
+            href="https://storage.googleapis.com/gweb-research2023-media/pubtools/6926.pdf"
+            >paper’s ethical statement</a
+          >
+          already suggests daily capacity limits. This project turns that
+          suggestion into a small exact reference and an inspection tool.
+        </p>
+        <details>
+          <summary>What the 24-case study found</summary>
+          <p>
+            Capacity-aware planning exceeds the clipped-plan control by 0.027713
+            expected good-state steps on average. The conditional case-bootstrap
+            interval is [0.014899, 0.044338]. Eighteen case averages are
+            positive and six tie. No case is worse; exact optimization
+            guarantees dominance over a feasible control in the same model.
+          </p>
+          <p>
+            The magnitude is small relative to the maximum reward of 12. These
+            are synthetic, fully known three-arm processes. The interval
+            describes resampling these authored cases, not uncertainty about
+            clinical or workplace outcomes.
+          </p>
+          <div
+            class="table-wrap"
+            role="region"
+            tabindex="0"
+            aria-label="All saved policy rewards"
+          >
+            <table>
+              <caption>
+                All 72 case-calendar comparisons
+              </caption>
+              <thead>
+                <tr>
+                  <th>Case</th>
+                  <th>Calendar</th>
+                  <th>Capacity-aware</th>
+                  <th>Clip after planning</th>
+                  <th>Quota</th>
+                </tr>
+              </thead>
+              <tbody id="all-results"></tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>Which comparisons are fair?</summary>
+          <p>
+            The exact capacity-aware policy and both controls have the same
+            observed states, known transitions, total activation budget and
+            daily capacity limits. The repair control solves the unrestricted
+            flexible problem at each actual state and remaining budget, then
+            clips its chosen set to the day’s capacity by immediate gain. The
+            quota control spreads four slots across available days before seeing
+            states and chooses arms by immediate gain.
+          </p>
+          <p>
+            The unrestricted exact value is a reference from a larger feasible
+            set, not an executable competitor on a closed day. We do not label
+            these controls PDSG, Hawkins or the paper’s compressed heuristic. No
+            author implementation was acquired.
+          </p>
+        </details>
+        <details>
+          <summary>The exact reference and reproduction</summary>
+          <p>
+            The state is (step, three machine states, remaining activation
+            budget). Top-down rational Bellman recursion solves the candidate; a
+            separate bottom-up integer-scaled checker reconstructs it, the
+            controls and their forward state distributions. All 34,560 saved
+            policy actions respect their capacity and remaining-budget limits.
+            First and fresh collections match byte for byte.
+          </p>
+          <p>
+            The protocol, parameters and both programs were frozen before
+            outcomes. There are no model calls or patient records. Exact
+            planning is practical here because the problem is tiny; this is not
+            a scalable replacement for the paper’s primal-dual method.
+          </p>
+          <p>
+            <a
+              href="https://github.com/Harsh23Kashyap/shift-budget/blob/main/PROTOCOL.md"
+              >Prospective protocol</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/shift-budget/blob/main/FINDINGS.md"
+              >Results and limitations</a
+            >
+          </p>
+        </details>
+      </section>
+      <footer>
+        Harsh Kashyap · A small implementation extension of the authors’
+        capacity-limit suggestion.
+      </footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
